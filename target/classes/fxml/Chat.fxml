@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.boardr.controller.ChatController"
+            styleClass="main-root">
+
+    <!-- TOP NAV -->
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="12" right="24" bottom="12" left="24"/></padding>
+            <Label text="🏠" styleClass="nav-logo-emoji"/>
+            <Label text="boardr" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Back" onAction="#goBack" styleClass="btn-nav"/>
+            <Separator orientation="VERTICAL" styleClass="nav-sep"/>
+            <Label fx:id="userLabel" text="Messages" styleClass="nav-username"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-nav-ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox>
+            <!-- Conversation list -->
+            <VBox prefWidth="280" styleClass="chat-sidebar" HBox.hgrow="NEVER">
+                <padding><Insets top="16" right="0" bottom="16" left="0"/></padding>
+                <HBox styleClass="chat-sidebar-header" alignment="CENTER_LEFT">
+                    <padding><Insets top="0" right="16" bottom="12" left="16"/></padding>
+                    <Label text="💬 Inbox" styleClass="chat-sidebar-title"/>
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="chat-convo-scroll">
+                    <VBox fx:id="conversationList" spacing="0"/>
+                </ScrollPane>
+            </VBox>
+
+            <!-- Message thread -->
+            <VBox HBox.hgrow="ALWAYS" styleClass="chat-main">
+                <VBox fx:id="chatHeader" styleClass="chat-thread-header" alignment="CENTER_LEFT">
+                    <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+                    <Label fx:id="chatTitleLabel" text="Select a conversation" styleClass="chat-thread-title"/>
+                    <Label fx:id="chatSubtitleLabel" text="" styleClass="chat-thread-subtitle"/>
+                </VBox>
+
+                <ScrollPane fx:id="messageScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="message-scroll">
+                    <VBox fx:id="messageContainer" spacing="12" styleClass="message-container">
+                        <padding><Insets top="16" right="24" bottom="16" left="24"/></padding>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Input bar -->
+                <HBox fx:id="inputBar" styleClass="chat-input-bar" spacing="12" alignment="CENTER_LEFT">
+                    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+                    <TextField fx:id="messageInput" promptText="Type a message…" HBox.hgrow="ALWAYS" styleClass="chat-input"/>
+                    <Button text="Send ➤" onAction="#sendMessage" styleClass="btn-primary"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

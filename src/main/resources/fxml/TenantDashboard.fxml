@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.web.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.boardr.controller.TenantController"
+            styleClass="main-root">
+
+    <!-- TOP NAV -->
+    <top>
+        <HBox styleClass="navbar"
+               alignment="CENTER_LEFT"
+               spacing="16">
+
+            <padding>
+                <Insets top="12" right="24" bottom="12" left="24"/>
+            </padding>
+
+            <Label text="🏠" styleClass="nav-logo-emoji"/>
+            <Label text="boardr" styleClass="nav-brand"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="💬 Messages"
+                    onAction="#showMessages"
+                    styleClass="btn-nav"/>
+
+            <Separator orientation="VERTICAL"
+                       styleClass="nav-sep"/>
+
+            <Label fx:id="userLabel"
+                   text="User"
+                   styleClass="nav-username"/>
+
+            <Button text="Logout"
+                    onAction="#handleLogout"
+                    styleClass="btn-nav-ghost"/>
+
+        </HBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+
+        <VBox>
+
+            <!-- SEARCH BAR -->
+            <HBox styleClass="search-bar-row"
+                   spacing="10"
+                   alignment="CENTER_LEFT">
+
+                <padding>
+                    <Insets top="12"
+                            right="16"
+                            bottom="12"
+                            left="16"/>
+                </padding>
+
+                <TextField fx:id="searchField"
+                           promptText="🔍 Search barangay or listing name..."
+                           HBox.hgrow="ALWAYS"
+                           styleClass="search-field"
+                           onKeyReleased="#handleSearch"/>
+
+                <Button text="Search"
+                        onAction="#handleSearch"
+                        styleClass="btn-primary"/>
+
+            </HBox>
+
+            <HBox VBox.vgrow="ALWAYS">
+
+                <!-- LEFT FILTER SIDEBAR -->
+                <ScrollPane styleClass="filter-sidebar"
+                            fitToWidth="true"
+                            prefWidth="240"
+                            HBox.hgrow="NEVER">
+
+                    <VBox spacing="16"
+                          styleClass="filter-inner">
+
+                        <padding>
+                            <Insets top="20"
+                                    right="16"
+                                    bottom="20"
+                                    left="16"/>
+                        </padding>
+
+                        <Label text="Filters"
+                               styleClass="filter-header"/>
+
+                        <!-- Room Type -->
+                        <VBox spacing="8">
+
+                            <Label text="Room Type"
+                                   styleClass="filter-section-title"/>
+
+                            <VBox spacing="4">
+
+                                <CheckBox fx:id="cbBedspace"
+                                          text="Bedspace"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbSingleRoom"
+                                          text="Single Room"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbSelfContained"
+                                          text="Self-contained"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbStudio"
+                                          text="Studio"
+                                          styleClass="filter-check"/>
+
+                            </VBox>
+                        </VBox>
+
+                        <Separator styleClass="filter-sep"/>
+
+                        <!-- Barangay -->
+                        <VBox spacing="8">
+
+                            <Label text="Barangay"
+                                   styleClass="filter-section-title"/>
+
+                            <ComboBox fx:id="barangayFilter"
+                                      promptText="All Barangays"
+                                      maxWidth="Infinity"
+                                      styleClass="filter-combo"/>
+
+                        </VBox>
+
+                        <Separator styleClass="filter-sep"/>
+
+                        <!-- Price Range -->
+                        <VBox spacing="8">
+
+                            <Label text="Price Range"
+                                   styleClass="filter-section-title"/>
+
+                            <VBox spacing="4">
+
+                                <RadioButton fx:id="priceAll"
+                                             text="All prices"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="price1"
+                                             text="Under ₱3,000"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="price2"
+                                             text="₱3,000 – ₱5,000"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="price3"
+                                             text="₱5,000 – ₱8,000"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="price4"
+                                             text="₱8,000+"
+                                             styleClass="filter-radio"/>
+
+                            </VBox>
+
+                        </VBox>
+
+                        <Separator styleClass="filter-sep"/>
+
+                        <!-- Gender Preference -->
+                        <VBox spacing="8">
+
+                            <Label text="Gender Preference"
+                                   styleClass="filter-section-title"/>
+
+                            <VBox spacing="4">
+
+                                <RadioButton fx:id="genderAll"
+                                             text="All"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="genderMale"
+                                             text="Male Only"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="genderFemale"
+                                             text="Female Only"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="genderMixed"
+                                             text="Mixed"
+                                             styleClass="filter-radio"/>
+
+                            </VBox>
+
+                        </VBox>
+
+                        <Separator styleClass="filter-sep"/>
+
+                        <!-- Amenities -->
+                        <VBox spacing="8">
+
+                            <Label text="Amenities"
+                                   styleClass="filter-section-title"/>
+
+                            <VBox spacing="4">
+
+                                <CheckBox fx:id="cbWifi"
+                                          text="Wi-Fi"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbAircon"
+                                          text="Aircon"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbWater"
+                                          text="Water Included"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbElec"
+                                          text="Electricity Included"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbPets"
+                                          text="Pets Allowed"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbVisitors"
+                                          text="Visitors Allowed"
+                                          styleClass="filter-check"/>
+
+                                <CheckBox fx:id="cbCCTV"
+                                          text="CCTV"
+                                          styleClass="filter-check"/>
+
+                            </VBox>
+
+                        </VBox>
+
+                        <Separator styleClass="filter-sep"/>
+
+                        <!-- Bathroom -->
+                        <VBox spacing="8">
+
+                            <Label text="Bathroom"
+                                   styleClass="filter-section-title"/>
+
+                            <VBox spacing="4">
+
+                                <RadioButton fx:id="bathAll"
+                                             text="All"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="bathShared"
+                                             text="Shared CR"
+                                             styleClass="filter-radio"/>
+
+                                <RadioButton fx:id="bathPrivate"
+                                             text="Private CR"
+                                             styleClass="filter-radio"/>
+
+                            </VBox>
+
+                        </VBox>
+
+                        <Button text="Apply Filters"
+                                onAction="#applyFilters"
+                                styleClass="btn-primary"
+                                maxWidth="Infinity"/>
+
+                        <Button text="Clear Filters"
+                                onAction="#clearFilters"
+                                styleClass="btn-outline"
+                                maxWidth="Infinity"/>
+
+                    </VBox>
+                </ScrollPane>
+
+                <!-- CENTER LISTINGS -->
+                <VBox prefWidth="380"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="listing-panel">
+
+                    <HBox styleClass="listing-panel-header"
+                           alignment="CENTER_LEFT"
+                           spacing="12">
+
+                        <padding>
+                            <Insets top="16"
+                                    right="16"
+                                    bottom="16"
+                                    left="16"/>
+                        </padding>
+
+                        <Label fx:id="resultCountLabel"
+                               text="All listings"
+                               styleClass="result-count"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="sortCombo"
+                                  promptText="Sort by"
+                                  styleClass="sort-combo"/>
+
+                    </HBox>
+
+                    <ScrollPane fitToWidth="true"
+                                VBox.vgrow="ALWAYS"
+                                styleClass="listing-scroll">
+
+                        <VBox fx:id="listingContainer"
+                              spacing="16"
+                              styleClass="listing-container">
+
+                            <padding>
+                                <Insets top="8"
+                                        right="16"
+                                        bottom="16"
+                                        left="16"/>
+                            </padding>
+
+                        </VBox>
+
+                    </ScrollPane>
+
+                </VBox>
+
+                <!-- RIGHT MAP -->
+                <VBox prefWidth="360"
+                      HBox.hgrow="NEVER">
+
+                    <WebView fx:id="mapView"
+                             VBox.vgrow="ALWAYS"/>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+</BorderPane>

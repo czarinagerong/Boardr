@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.boardr.controller.LandlordController"
+            styleClass="main-root">
+
+    <!-- TOP NAV -->
+    <top>
+        <HBox styleClass="navbar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="12" right="24" bottom="12" left="24"/></padding>
+            <Label text="🏠" styleClass="nav-logo-emoji"/>
+            <Label text="boardr" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="💬 Messages" onAction="#showMessages" styleClass="btn-nav"/>
+            <Button text="+ Add Listing" onAction="#showAddListing" styleClass="btn-nav-accent"/>
+            <Separator orientation="VERTICAL" styleClass="nav-sep"/>
+            <Label fx:id="userLabel" text="Landlord" styleClass="nav-username"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-nav-ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox styleClass="landlord-main">
+            <padding><Insets top="24" right="32" bottom="24" left="32"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox>
+                    <Label fx:id="welcomeLabel" text="My Listings" styleClass="page-title"/>
+                    <Label text="Manage your boarding house listings" styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="listingCountLabel" text="" styleClass="listing-count-badge"/>
+            </HBox>
+
+            <Region prefHeight="20"/>
+
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="landlord-scroll">
+                <VBox fx:id="listingContainer" spacing="16" styleClass="landlord-listing-container">
+                    <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>
